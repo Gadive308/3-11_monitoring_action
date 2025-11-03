@@ -1,0 +1,25 @@
+alertmanager:
+  alertmanagerSpec:
+    config:
+      global:
+        resolve_timeout: 5m
+      route:
+        receiver: demo-webhook
+        group_by:
+          - namespace
+        routes:
+          - receiver: "null"
+            matchers:
+              - alertname = "Watchdog"
+        group_wait: 5s
+        group_interval: 10s
+        repeat_interval: 1h
+      receivers:
+        - name: "null"
+        - name: demo-webhook
+          webhook_configs:
+            - send_resolved: true
+              url: https://discord.com/api/webhooks/1434753429426802768/869zSd7S-B-Et_vXnQN7bJssIBH9ifb6XOOJNt6i46gXoyjSM0nESg4mZpP_PlQrWppR
+              template: "discord.message"
+      templates:
+        - '/etc/alertmanager/config/discord.tmpl'

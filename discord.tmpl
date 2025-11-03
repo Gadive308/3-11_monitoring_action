@@ -1,0 +1,11 @@
+{{ define "discord.message" }}
+{
+  "content": "{{ range .Alerts -}}
+🚨 **{{ .Labels.alertname }}**
+Namespace: `{{ .Labels.namespace }}`
+Pod: `{{ .Labels.pod }}`
+Summary: {{ .Annotations.summary }}
+Status: {{ .Status | toUpper }}
+{{ end }}"
+}
+{{ end }}

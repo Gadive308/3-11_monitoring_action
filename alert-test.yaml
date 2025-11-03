@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: test-discord-alert
+  namespace: default
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: discord-test
+      rules:
+        - alert: AlwaysFiringTest
+          expr: vector(1)
+          for: 15s
+          labels:
+            severity: info
+          annotations:
+            summary: "🚨 Test Discord alert"
+            description: "Nếu bạn thấy tin này, pipeline alert hoạt động."

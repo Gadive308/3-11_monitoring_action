@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cpu-high-alert
+  namespace: default
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: cpu-overload
+      rules:
+        - alert: CPUHighUsage
+          expr: sum(rate(container_cpu_usage_seconds_total{container!="",pod!=""}[2m])) by (pod) > 0.8
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "CPU đang quá tải!"
+            description: "Pod {{ $labels.pod }} đang sử dụng CPU trên 80% trong hơn 1 phút."
